@@ -1,0 +1,7 @@
+@extends('layouts.dashboard')
+@section('title','Pembayaran — Admin')
+@section('content')
+<h1 class="section-title">Riwayat Pembayaran</h1>
+<form method="GET" class="mt-8"><select name="status" class="input-field max-w-xs" onchange="this.form.submit()"><option value="">Semua status</option>@foreach(['pending','paid','failed','refunded','cancelled'] as $status)<option value="{{ $status }}" @selected(request('status')==$status)>{{ $status }}</option>@endforeach</select></form>
+<div class="mt-8 overflow-hidden rounded-[2rem] bg-cream-50 shadow-card"><div class="overflow-x-auto"><table class="w-full min-w-[820px] text-sm"><thead class="bg-cream-200/50 text-xs text-muted"><tr><th class="p-4 text-left">Pesanan</th><th class="p-4">Gateway</th><th class="p-4">Metode</th><th class="p-4">Nominal</th><th class="p-4">Referensi</th><th class="p-4">Status</th></tr></thead><tbody>@foreach($payments as $payment)<tr class="border-t border-coffee-500/10"><td class="p-4 font-semibold">{{ $payment->order->order_number }}</td><td class="p-4 text-center">{{ $payment->gateway }}</td><td class="p-4 text-center">{{ $payment->method->value }}</td><td class="p-4 text-center">Rp {{ number_format($payment->amount,0,",",".") }}</td><td class="p-4 text-center">{{ $payment->gateway_transaction_id ?: '-' }}</td><td class="p-4 text-center">{{ $payment->status->value }}</td></tr>@endforeach</tbody></table></div>{{ $payments->links() }}</div>
+@endsection
